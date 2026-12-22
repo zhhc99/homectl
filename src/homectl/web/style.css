@@ -1,0 +1,208 @@
+:root {
+  color-scheme: light;
+  --paper:#f3f5f2; --panel:#fff; --ink:#172f2b; --dim:#637671;
+  --line:#e4eae5; --soft:#f3f6f4; --accent:#146657; --tint:#e1f2eb; --track:#bdcac4;
+  --sky:#b2d3d2; --horizon:#fff1cf; --mist:#e3efe7; --sun:#fffbdb;
+  --far:#bdcdbb; --ridge:#94b9ae; --middle:#6b9e91; --water:#aacbc2; --near:#40796e; --front:#235348;
+  --gap:clamp(16px,2vw,28px); --pad:clamp(20px,2.3vw,36px);
+  font:16px/1.4 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --paper:#101b1c; --panel:#192829; --ink:#edf6f0; --dim:#a3b9b5;
+  --line:#2b3d3e; --soft:#233536; --accent:#83d5b9; --tint:#23453e; --track:#47615e;
+  --sky:#293e60; --horizon:#a4aacc; --mist:#20393f; --sun:#fff5cf; --far:#657696;
+  --ridge:#476681; --middle:#34536d; --water:#617d94; --near:#26465c; --front:#142f3d;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0 auto; width:min(92%,1280px); color:var(--ink); background:var(--paper); -webkit-tap-highlight-color:transparent}
+button, input, select {font:inherit; color:inherit; min-width:0}
+button {cursor:pointer; border:none; padding:0; border-radius:14px; background:none; touch-action:manipulation; transition:background-color .2s,color .2s,transform .14s,opacity .2s,filter .15s}
+button:active:enabled {transform:scale(.95)}
+button:disabled, input:disabled {cursor:default; opacity:.48}
+button:focus-visible, input:focus-visible, select:focus-visible {outline:3px solid var(--accent); outline-offset:2px}
+svg {display:block; flex:none}
+[data-icon], header, strong, .row, .sensor, footer, .metrics, .plan, .edit {display:flex; align-items:center}
+[data-icon] {gap:7px}
+button[data-icon] {justify-content:center; width:44px; height:44px}
+header {height:clamp(72px,10vh,108px); gap:10px}
+strong {font-size:26px; font-weight:650; gap:10px; letter-spacing:-1.1px}
+strong svg {color:var(--accent)}
+time {font-size:16px; font-weight:500; margin-right:12px; white-space:pre}
+.spacer {flex:1}
+header button {background:var(--panel); border-radius:50%}
+main {padding-bottom:var(--gap)}
+section {position:relative; border-radius:26px; overflow:hidden}
+.land {height:clamp(220px,min(34vh,26vw),352px); background:var(--mist); display:flex; align-items:center}
+.scene {position:absolute; width:100%; height:100%; inset:0}
+.env {position:relative; padding:0 clamp(30px,4vw,66px)}
+.metrics {gap:clamp(36px,5vw,80px)}
+.metrics span {font-size:17px; font-weight:500; margin-bottom:6px}
+.metrics b {font-size:clamp(65px,min(7.6vw,10.5vh),116px); font-weight:450; letter-spacing:-.055em; line-height:1.1}
+sup {font-size:clamp(24px,2.8vw,42px); vertical-align:top; line-height:1.75; margin-left:6px; font-weight:450}
+.sensor {margin-top:clamp(12px,2.4vh,26px); gap:22px; font-size:14px; color:var(--ink); opacity:.8}
+.sensor svg, footer svg {width:18px}
+.grid {display:grid; grid-template-columns:1.48fr 1fr; gap:var(--gap); margin-top:var(--gap)}
+.card {padding:var(--pad); background:var(--panel); box-shadow:0 2px 4px #142a2404; display:flex; flex-direction:column; gap:clamp(16px,2.5vh,30px)}
+.row {gap:12px}
+h2, h3 {margin:0; font-weight:600}
+h2 {font-size:clamp(20px,2vw,26px); letter-spacing:.01em}
+h3 {font-size:16px}
+.badge {font-size:13px; font-weight:500; color:var(--dim); background:var(--soft); padding:4px 10px; border-radius:30px}
+.on, #add {color:var(--accent); background:var(--tint)}
+#power, #add, #history, #close, #control button {background:var(--soft); border-radius:50%}
+#power[aria-pressed=true], #add, .primary, .modes .selected, .selected {color:var(--panel); background:var(--accent)}
+#power {height:48px; width:48px}
+.modes {display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+.modes button {display:flex; flex-direction:column; width:100%; height:clamp(76px,10vh,106px); font-size:15px; font-weight:550; background:var(--soft); border-radius:18px}
+.modes svg {width:26px; height:26px}
+.target {flex:1; display:flex; flex-direction:column; justify-content:center; gap:8px}
+#value {font-weight:600; font-size:23px; color:var(--accent)}
+#control {gap:18px}
+#control button {width:42px; height:42px; flex:none}
+input[type=range] {flex:1; margin:0; height:40px; cursor:pointer; accent-color:var(--accent); appearance:none; background:none}
+input[type=range]::-webkit-slider-runnable-track {background:linear-gradient(to right,var(--accent) var(--v),var(--line) var(--v)); height:9px; border-radius:8px}
+input[type=range]::-webkit-slider-thumb {appearance:none; width:26px; height:26px; margin-top:-9px; border-radius:50%; background:var(--panel); border:5px solid var(--accent); box-shadow:0 2px 5px #14312324}
+footer {border-top:1px solid var(--line); padding-top:clamp(16px,2.2vh,24px); font-size:15px; color:var(--dim); justify-content:space-between}
+#plans {display:flex; flex-direction:column; flex:1; overflow:auto; max-height:clamp(280px,38vh,410px)}
+.plan {min-height:74px; flex:1; gap:10px}
+.plan + .plan, .setting + .setting {border-top:1px solid var(--line)}
+.edit {flex:1; gap:14px; align-self:stretch; text-align:left}
+.edit b {font-size:clamp(23px,2.3vw,32px); font-weight:500; letter-spacing:-.035em}
+.edit span {font-size:15px; color:var(--dim); white-space:nowrap}
+.edit small {font-size:12px; color:var(--accent); background:var(--tint); padding:3px 8px; border-radius:8px}
+.switch {height:44px; width:50px; display:flex; align-items:center; position:relative; flex:none}
+.switch:before, .switch:after {content:""; border-radius:40px; transition:all .18s}
+.switch:before {background:var(--track); width:100%; height:29px}
+.switch:after {width:23px; height:23px; background:white; position:absolute; left:3px; box-shadow:0 1px 3px #17362b22}
+.switch[aria-checked=true]:before {background:var(--accent)}
+.switch[aria-checked=true]:after {left:24px; background:var(--panel)}
+.muted {color:var(--dim)}
+dialog {width:min(92%,430px); padding:26px; background:var(--panel); color:var(--ink); border:0; border-radius:26px; box-shadow:0 25px 65px #132c2733}
+dialog::backdrop {background:#08191466; backdrop-filter:blur(4px)}
+#content {margin-top:16px}
+#service {padding:14px 0 0; border-top:1px solid var(--line)}
+#controls[hidden] + #service {border:0; padding-top:0}
+#serviceDetail {display:block; color:var(--dim); margin-top:5px; font-size:14px}
+#health {display:flex; align-items:center; gap:6px; flex:none}
+#health:before {content:""; width:7px; height:7px; background:currentColor; border-radius:50%}
+#health:not(.on) {color:light-dark(#94521e,#ffbe85)}
+.setting.row, .setting > .row {min-height:65px; justify-content:space-between}
+.setting .info {display:grid; place-items:center; width:44px; height:44px; margin-left:-16px; color:var(--dim)}
+.info svg {width:18px; height:18px}
+.info[aria-expanded=true] {color:var(--accent)}
+.setting p {margin:-4px 0 18px; font-size:15px; line-height:1.6; color:var(--dim)}
+.choices {display:flex; gap:6px; padding:5px; background:var(--soft); border-radius:15px; margin-bottom:14px}
+.choices button, .primary, .delete {flex:1; padding:12px 6px; border-radius:11px}
+input[type=time], select {width:min(154px,68%); height:48px; padding:9px 14px; border:0; background:var(--soft); border-radius:13px; font-size:17px}
+select, option {cursor:pointer}
+@supports (appearance:base-select) {
+  select, select::picker(select) {appearance:base-select}
+  select {align-items:center; transition:background .18s,box-shadow .18s}
+  select:open {box-shadow:0 0 0 2px var(--accent)}
+  select::picker-icon {content:""; width:7px; height:7px; border:solid var(--dim); border-width:0 2px 2px 0; transform:translate(-3px,-2px) rotate(45deg); transition:transform .2s}
+  select:open::picker-icon {transform:translate(-3px,2px) rotate(225deg)}
+  select::picker(select) {padding:6px; margin-block:7px; border:1px solid var(--line); border-radius:17px; color:var(--ink); background:var(--panel); box-shadow:0 12px 36px #0c28242b; max-height:min(265px,60dvh)}
+  selectedcontent, option {display:flex; align-items:center; gap:10px}
+  option {min-height:47px; border-radius:11px; padding:8px 10px; transition:background-color .15s,color .15s}
+  option svg, selectedcontent svg {color:var(--accent); width:20px; height:20px}
+  option::checkmark {content:""; order:1; margin-left:auto; width:5px; height:11px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); margin-right:5px}
+  option:hover, option:focus-visible {background:var(--soft)}
+  option:checked {background:var(--tint); color:var(--accent); font-weight:600}
+}
+.delete {color:#da574a; background:var(--soft)}
+.actions {margin-top:20px}
+#toast {position:fixed; bottom:32px; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--paper); padding:12px 22px; border-radius:20px; z-index:2; white-space:nowrap}
+@media (hover:hover) { button:enabled:hover {filter:brightness(.94)} }
+@media (min-width:761px) and (max-height:770px) {
+  header {height:64px}
+  .land {height:30vh; min-height:166px}
+  .card {gap:clamp(12px,calc(8vh - 38px),22px); padding:20px 24px}
+  .modes button {height:68px}
+  .plan {min-height:70px}
+  footer {padding-top:13px}
+  .sensor {margin-top:7px}
+  .grid {margin-top:14px}
+}
+@media (min-width:761px) and (max-width:1000px) {
+  .grid {grid-template-columns:1.28fr 1fr}
+  .card {padding:18px}
+  .edit {gap:8px}
+  .modes {gap:6px}
+  .edit small {font-size:11px; padding:3px 5px}
+  footer {font-size:13px}
+  .scene {width:100%}
+}
+@media (max-width:760px) {
+  body {width:calc(100% - 32px); max-width:590px}
+  header {height:70px; gap:8px}
+  header button[data-icon] {width:39px; height:39px}
+  strong {font-size:22px; gap:6px}
+  strong svg {width:30px}
+  time {font-size:15px; margin-right:4px}
+  section {border-radius:21px}
+  .grid {grid-template-columns:1fr}
+  .land {height:clamp(195px,45vw,250px)}
+  .scene {width:100%; opacity:.96}
+  .env {padding:0 20px}
+  .metrics {gap:24px}
+  .metrics b {font-size:clamp(42px,11.4vw,64px)}
+  .metrics span {font-size:14px}
+  sup {font-size:18px; margin-left:4px}
+  .sensor {font-size:12px; gap:12px}
+  .card {gap:16px}
+  .modes {gap:7px}
+  .modes button {font-size:14px; border-radius:14px}
+  .plan {min-height:72px}
+  .edit b {font-size:25px}
+  footer {font-size:13px; padding-top:15px}
+  footer span {gap:4px!important}
+  #power {width:43px; height:43px}
+}
+@media (max-width:375px) {
+  .card {padding:16px}
+  .metrics {gap:16px}
+  .edit {gap:8px}
+  footer {font-size:12px}
+  .edit small {padding:2px 4px}
+  .row {gap:8px}
+}
+
+@media (min-width:761px) {
+  .grid {min-height:min(calc(56vh - 2 * var(--gap)),480px)}
+}
+@media (min-width:761px) and (max-height:640px) {
+  .card {padding:16px 20px; gap:10px}
+  .metrics b {font-size:56px}
+  header {height:60px}
+}
+@keyframes enter {
+  from {opacity:0; translate:0 5px}
+}
+@keyframes spin {to {rotate:360deg}}
+@media (prefers-reduced-motion:no-preference) {
+  body, .card, header button, dialog, .choices, .badge {transition:background-color .22s,color .22s}
+  dialog, dialog::backdrop, select::picker(select) {
+    transition:opacity .16s,transform .2s cubic-bezier(.2,.75,.25,1),display .2s allow-discrete,overlay .2s allow-discrete;
+  }
+  dialog:not([open]), select:not(:open)::picker(select) {opacity:0; transform:translateY(6px) scale(.98)}
+  dialog:not([open])::backdrop {opacity:0}
+  @starting-style {
+    dialog[open], select:open::picker(select) {opacity:0; transform:translateY(6px) scale(.98)}
+    dialog[open]::backdrop {opacity:0}
+  }
+  .setting p, #toast, #unlock, .plan, selectedcontent {animation:enter .2s ease-out}
+  .sending #unitState:before {content:""; display:inline-block; vertical-align:-1px; width:10px; height:10px; border-radius:50%; border:2px solid currentColor; border-top-color:transparent; margin-right:6px; animation:spin .8s linear infinite}
+  .modes svg, .info svg, #power svg {transition:transform .2s}
+  .info[aria-expanded=true] svg, .modes .selected svg {transform:scale(1.1)}
+  #power:active svg {transform:scale(.8)}
+  input[type=range]::-webkit-slider-thumb {transition:transform .15s}
+  input[type=range]:active::-webkit-slider-thumb {transform:scale(1.15)}
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after, dialog::backdrop {transition:none!important; animation:none!important}
+  button:active:enabled {transform:none; filter:brightness(.92)}
+}
+#empty {width:100%; flex:1; min-height:110px; border:1px dashed var(--track); color:var(--accent)}

@@ -1,0 +1,22 @@
+[project]
+name = "homectl"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "aiohttp>=3.12,<4",
+    "bleak>=2,<4",
+    "ifaddr>=0.2",
+    "python-miio @ https://github.com/rytilahti/python-miio/archive/9a00e0888ef85f8d8d84888cabd9e46d1b0a18df.zip#sha256=e151b8811521b837122c835877492a02f9d45d3b111ee2e046453f1fa3d99ba5",
+    "pywin32>=311; sys_platform == 'win32'",
+    "xiaomi-ble>=1.22.1,<2",
+]
+
+[project.scripts]
+homectl = "homectl.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f2">
+<title>homectl</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+  <strong><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path fill="currentColor" d="M3 17Q3 14 6 12L15 4Q18 1 21 4L30 12Q33 14 33 17V26Q33 32 27 32H9Q3 32 3 26Z"/><path d="M8 20Q12 16 18 20T28 20M8 25Q12 21 18 25T28 25" stroke="var(--paper)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>homectl</strong>
+  <div class="spacer"></div>
+  <time id="clock"></time>
+  <button data-icon="expand" id="full" aria-label="全屏"></button>
+  <button data-icon="settings" id="settings" aria-label="设置"></button>
+</header>
+<main>
+  <section class="land">
+    <svg class="scene" viewBox="0 0 1200 330" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1"><stop stop-color="var(--sky)"/><stop offset=".63" stop-color="var(--horizon)"/><stop offset="1" stop-color="var(--water)"/></linearGradient>
+        <linearGradient id="fog"><stop stop-color="var(--mist)"/><stop offset=".32" stop-color="var(--mist)" stop-opacity=".94"/><stop offset=".70" stop-color="var(--mist)" stop-opacity="0"/></linearGradient>
+        <linearGradient id="lake" x2="0" y2="1"><stop stop-color="var(--horizon)"/><stop offset="1" stop-color="var(--water)"/></linearGradient>
+        <linearGradient id="hill" x2="0" y2="1"><stop stop-color="var(--ridge)"/><stop offset="1" stop-color="var(--water)"/></linearGradient>
+        <filter id="grain"><feTurbulence baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/></filter>
+        <path id="pine" d="M0 0L-3 10L-1 9L-6 17L-3 16L-9 24L-4 23L-12 33L-5 30L-14 41L-6 39L-16 50L-7 47L-18 61L-2 56L-2 68H2L2 56L16 60L8 49L15 51L6 39L13 41L5 30L12 33L4 22L9 25L3 15L6 17L2 9L3 10Z"/>
+        <g id="stand"><use href="#pine" transform="translate(0 30) scale(.56)"/><use href="#pine" transform="translate(10 12) scale(.8)"/><use href="#pine" transform="translate(23 28) scale(.6)"/><use href="#pine" transform="translate(34 0)"/><use href="#pine" transform="translate(46 18) scale(.75)"/><use href="#pine" transform="translate(60 35) scale(.48)"/></g>
+      </defs>
+      <path fill="url(#sky)" d="M0 0H1200V330H0Z"/>
+      <circle cx="884" cy="110" r="71" fill="var(--sun)" opacity=".16"/>
+      <circle cx="884" cy="110" r="55" fill="var(--sun)"/>
+      <g stroke="var(--near)" stroke-width="2" stroke-linecap="round" fill="none">
+        <path d="M724 82q8 0 14 6q3-8 13-10M760 61q6-1 11 4q2-6 9-7M784 88q5-1 10 3q3-5 8-6"/>
+      </g>
+      <path fill="var(--far)" d="M250 220L453 95L531 130L606 102L637 110L695 135L721 138L769 160L798 149L816 153L876 129L902 137L941 125L955 130L1004 108L1056 85L1082 91L1110 77L1200 73V247H250Z"/>
+      <path fill="url(#hill)" d="M0 180L363 120L520 109Q585 92 653 138T794 182Q893 170 950 141T1071 111L1200 52V239H0Z"/>
+      <path fill="var(--ridge)" d="M210 177Q421 58 558 132T778 198L840 223H0Z"/>
+      <path fill="var(--middle)" d="M700 230Q798 196 850 198Q915 201 971 178L1075 138L1200 109V249Z"/>
+      <path fill="url(#lake)" d="M0 218H1200V330H0Z"/>
+      <path fill="var(--sun)" opacity=".58" d="M809 223H953L888 226L916 230H842L868 227ZM847 236H931L892 239ZM818 247H918L870 250ZM853 257H897L887 260ZM875 268H928L883 271ZM854 276H901L874 279Z"/>
+      <path fill="var(--middle)" d="M0 189Q361 96 591 192Q641 217 723 219L847 225H0Z"/>
+      <g stroke="var(--ridge)" stroke-linecap="round" opacity=".65" stroke-width="2"><path d="M680 234h85m-42 10h74m-110 12h20m54 7h63m-48 30h40m81-9h45m-16-19h70m-69-31h27m-166 43h44"/></g>
+      <g fill="var(--near)">
+        <path d="M1200 100Q1138 135 1104 176T951 230L906 234L1200 244Z"/>
+        <g id="trees"></g>
+      </g>
+      <g fill="var(--front)">
+        <path d="M1200 211Q1140 230 1054 272Q985 293 938 299L832 313L738 330H1200Z"/>
+        <use href="#stand" transform="translate(970 243) scale(.8)"/>
+        <use href="#stand" transform="translate(1008 195) scale(1.25)"/>
+        <use href="#stand" transform="translate(1080 146) scale(1.8)"/>
+        <use href="#stand" transform="translate(1135 58) scale(2.8)"/>
+      </g>
+      <path fill="url(#fog)" d="M0 0H1200V330H0Z"/>
+      <path filter="url(#grain)" opacity=".085" d="M0 0H1200V330H0Z"/>
+    </svg>
+    <div class="env">
+      <div class="metrics">
+        <div><span data-icon="temp">温度</span><b id="temp">--</b><sup>°C</sup></div>
+        <div><span data-icon="drop">湿度</span><b id="humidity">--</b><sup>%</sup></div>
+      </div>
+      <div class="sensor"><span data-icon="ble" id="sensor">温湿度计</span><span data-icon="battery" id="battery" hidden></span></div>
+    </div>
+  </section>
+  <div class="grid">
+    <section class="card device">
+      <div class="row"><h2>加湿器</h2><span id="unitState" class="badge">连接中</span><div class="spacer"></div>
+        <button id="retry" data-icon="refresh" aria-label="重新连接" hidden></button>
+        <button id="power" data-icon="power" aria-label="电源" disabled></button>
+      </div>
+      <div id="modes" class="modes"></div>
+      <div class="target">
+        <div class="row"><h3 id="targetLabel">目标湿度</h3><div class="spacer"></div><b id="value">--%</b></div>
+        <div class="row" id="control">
+          <button id="minus" data-icon="minus" aria-label="降低湿度" disabled></button>
+          <input type="range" min="40" max="70" value="55" aria-label="目标湿度" disabled>
+          <button id="plus" data-icon="plus" aria-label="提高湿度" disabled></button>
+        </div>
+      </div>
+      <footer><span data-icon="water" id="water">水量 --</span><span data-icon="filter" id="filter">滤芯 --</span><span data-icon="drop" id="inside">机内 --</span></footer>
+    </section>
+    <section class="card schedule">
+      <div class="row"><h2>每日计划</h2><div class="spacer"></div>
+        <button data-icon="history" id="history" aria-label="执行记录"></button>
+        <button data-icon="plus" id="add" aria-label="添加计划"></button>
+      </div>
+      <div id="plans"></div>
+    </section>
+  </div>
+</main>
+<dialog>
+  <div class="row"><h2 id="title"></h2><div class="spacer"></div><button id="close" data-icon="close" aria-label="关闭"></button></div>
+  <div id="content"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
